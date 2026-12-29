@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahid General Store</title>
+  <style>
+    :root {
+      --pink-dark: #c2185b;
+      --pink-main: #e91e63;
+      --pink-soft: #fce4ec;
+      --pink-bg: #fff5f8;
+      --gold: #f59e0b;
+      --text: #374151;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(194, 24, 91, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--pink-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--white);
+      border-bottom: 2px solid var(--pink-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .logo-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--pink-dark);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.2rem;
+      color: var(--pink-dark);
+      cursor: pointer;
+    }
+
+    /* Scalloped Canopy Hero */
+    .hero {
+      background: linear-gradient(135deg, #fce4ec 0%, #fff0f5 100%);
+      text-align: center;
+      padding: 0 20px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canopy {
+      height: 26px;
+      background-image: radial-gradient(circle at 18px 0, #ec407a 18px, transparent 19px);
+      background-size: 36px 26px;
+      margin: 0 -20px 36px;
+      opacity: 0.9;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--pink-dark);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(194, 24, 91, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #a3154d;
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 1.75rem;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 36px;
+      font-size: 0.98rem;
+    }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #fdf2f8;
+      cursor: pointer;
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #f8bbd0;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.14);
+    }
+
+    .icon-circle {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 380px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal h3 {
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--white);
+      border-top: 2px solid var(--pink-soft);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--pink-dark);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 680px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 16px 20px;
+        gap: 14px;
+        border-bottom: 2px solid var(--pink-soft);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <!-- Clean Vector Shopping Bag Logo with Crown & Heart -->
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 14L26 8L32 13L38 8L42 14Z" fill="#f59e0b"/>
+          <path d="M23 24C23 18 41 18 41 24" stroke="#c2185b" stroke-width="4" stroke-linecap="round"/>
+          <rect x="13" y="22" width="38" height="33" rx="8" fill="#e91e63"/>
+          <path d="M32 45C32 45 23 39.2 23 33.8C23 30.8 25.4 28.6 28.2 28.6C29.9 28.6 31.3 29.5 32 30.8C32.7 29.5 34.1 28.6 35.8 28.6C38.6 28.6 41 30.8 41 33.8C41 39.2 32 45 32 45Z" fill="#ffffff"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">Shahid</span>
+          <span class="logo-sub">General Store</span>
+        </div>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="canopy"></div>
+    <span class="hero-badge">Everything You Need, All in One Place!</span>
+    <h1>Welcome to Shahid General Store</h1>
+    <p>Your one-stop shop for everyday essentials, beauty items, accessories, toys, shoes, and much more.</p>
+    <a href="#products" class="btn-primary">Shop Now</a>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <h2>About Our Shop</h2>
+    <p class="section-desc">
+      Shahid General Store offers a carefully picked variety of everyday products, makeup, tailoring supplies, cozy socks, hair accessories, kids' toys, and comfortable footwear — all at friendly prices.
+    </p>
+  </section>
+
+  <!-- Products Section -->
+  <section class="section" id="products" style="padding-top: 0;">
+    <h2>Our Products</h2>
+    <p class="section-desc">Tap any category below to see what we keep in stock.</p>
+
+    <div class="grid">
+      <div class="card" onclick="openModal('Beauty & Makeup', 'Lipsticks, foundations, nail polish, brushes, and everyday skincare essentials.')">
+        <div class="icon-circle">&#128132;</div>
+        <h3>Beauty &amp; Makeup</h3>
+        <p>Everyday cosmetics &amp; skincare</p>
+      </div>
+
+      <div class="card" onclick="openModal('Threads, Lace & Buttons', 'Colorful stitching threads, fancy laces, decorative buttons, ribbons, and tailoring items.')">
+        <div class="icon-circle">&#129525;</div>
+        <h3>Threads, Lace &amp; Buttons</h3>
+        <p>Tailoring &amp; craft supplies</p>
+      </div>
+
+      <div class="card" onclick="openModal('Socks', 'Soft cotton socks in cute patterns and plain colors for kids and adults.')">
+        <div class="icon-circle">&#129510;</div>
+        <h3>Socks</h3>
+        <p>Comfort &amp; cute everyday prints</p>
+      </div>
+
+      <div class="card" onclick="openModal('Hair Accessories', 'Clips, scrunchies, hairbands, clutches, and pins for daily wear and parties.')">
+        <div class="icon-circle">&#127872;</div>
+        <h3>Hair Accessories</h3>
+        <p>Clips, bands &amp; scrunchies</p>
+      </div>
+
+      <div class="card" onclick="openModal('Toys', 'Fun plush toys, learning games, and cute gifts for children of all ages.')">
+        <div class="icon-circle">&#129528;</div>
+        <h3>Toys</h3>
+        <p>Plushies &amp; gifts for kids</p>
+      </div>
+
+      <div class="card" onclick="openModal('Shoes & Sandals', 'Stylish and comfortable casual slippers, sandals, and daily wear shoes.')">
+        <div class="icon-circle">&#128097;</div>
+        <h3>Shoes &amp; Sandals</h3>
+        <p>Comfortable everyday footwear</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Popup -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modalTitle">Category</h3>
+      <p id="modalText"></p>
+      <button class="btn-primary" onclick="closeModal()" style="border:none; cursor:pointer;">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <p><strong>Shahid General Store</strong></p>
+    <p>Visit us today for quality everyday essentials &bull; Phone: 0300-0000000</p>
+    <p style="margin-top:6px; font-size:0.82rem;">&copy; 2026 Shahid General Store. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    function openModal(title, text) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      document.getElementById("modalOverlay").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("active");
+    }
+  </script>
+</body>
+</html>
